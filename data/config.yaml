@@ -1,0 +1,40 @@
+# 评审演练台配置文件
+# 评审演练台配置文件
+
+# 评审信息
+review_name: "三级医院等级评审"
+review_date: "2026-05-15"  # 评审日期，格式: YYYY-MM-DD
+
+# 抽取策略默认值
+default_strategy: "uniform"  # uniform=均匀, random=随机, high_priority=高优, category_weighted=类别加权
+default_count: 5  # 默认抽取条款数量
+
+# 类别权重（用于 category_weighted 策略）
+category_weights:
+  医疗质量: 1.2
+  护理管理: 1.0
+  院感控制: 1.2
+  药品管理: 1.0
+  设备管理: 1.0
+  后勤安全: 1.0
+  信息系统: 1.1
+  人员管理: 1.0
+
+# 颜色主题
+colors:
+  prepared: "green"    # 已准备状态颜色
+  unprepared: "red"    # 未准备状态颜色
+  overdue: "yellow"    # 到期预警颜色
+  highlight: "cyan"     # 高亮颜色
+
+# 显示设置
+display:
+  show_ascii_art: true      # 显示 ASCII 艺术标题
+  show_emoji: true           # 显示 emoji 图标
+  table_expand: false        # 表格是否展开到全宽
+
+# 文件路径（相对于项目根目录）
+paths:
+  clauses: "data/sample_clauses.json"
+  progress: "data/progress.json"
+  history: "data/drill_history.json"
